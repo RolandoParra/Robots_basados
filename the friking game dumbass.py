@@ -65,11 +65,11 @@ def comprar_robot():
     global money
     os.system('clear')
     time.sleep(1)
-    print("que tipo de robot quieres comprar?")
+    print("que tipo de tostadora quieres comprar?")
     time.sleep(0.3)
-    print("1. Robot de ataque - $50")
+    print("1. Tostadora de ataque - $50")
     time.sleep(0.3)
-    print("2. Robot de defensa - $75")
+    print("2. Tostadora de defensa - $75")
     time.sleep(0.3)
     print("3. Volver al menu")
     time.sleep(0.3)
@@ -78,23 +78,23 @@ def comprar_robot():
     if opcion == "1":
         if money >= 5:
             money -= 50
-            nombre = input("Ingrese el nombre del robot: ")
+            nombre = input("Ingrese el nombre de la tostadora: ")
             robot_ataque = RobotAtaque()
             robot_ataque.setName(nombre)
             robot_ataque.set_shield(0)
             robot_ataque.set_batery(random.randint(60, 100))
             robots.append(robot_ataque)
-            print("Robot de ataque comprado!")
+            print("tostadora de ataque comprado!")
     elif opcion == "2":
         if money >= 50:
             money -= 50
-            nombre = input("Ingrese el nombre del robot: ")
+            nombre = input("Ingrese el nombre de la tostadora: ")
             robot_defesa = RobotDefesa()
             robot_defesa.setName(nombre)
             robot_defesa.set_shield(random.randint(40, 80))
             robot_defesa.set_batery(random.randint(80, 100))
             robots.append(robot_defesa)
-            print("Robot de defensa comprado!")
+            print("tostadora de defensa comprado!")
     elif opcion == "3":
         menu()
     else:
@@ -109,10 +109,10 @@ def vender_robot():
     os.system('clear')
     time.sleep(1)
     if len(robots) == 0:
-        print("No tienes robots para vender")
+        print("No tienes tostadoras para vender")
         time.sleep(2)
         menu()
-    print("que robot quieres vender?")
+    print("que tostadora quieres vender?")
     for i in range(len(robots)):
         print(f"{i+1}. {robots[i].get_name()} - ${25}")
     print(f"{len(robots)+1}. Volver al menu")
@@ -122,7 +122,7 @@ def vender_robot():
     elif opcion.isdigit() and int(opcion) > 0 and int(opcion) <= len(robots):
         money += 25
         del robots[int(opcion)-1]
-        print("Robot vendido!")
+        print("Tostadora vendida!")
     else:
         print("Opcion no valida")
         time.sleep(1)
@@ -134,10 +134,10 @@ def ver_robots():
     os.system('clear')
     time.sleep(1)
     if len(robots) == 0:
-        print("No tienes robots")
+        print("No tienes tostadoras")
         time.sleep(2)
         menu()
-    print("tus robots:")
+    print("tus tostadoras:")
     for i in range(len(robots)):
         print(f"{i+1}. {robots[i].get_name()} - Batery: {robots[i].get_batery()} - Shield: {robots[i].get_shield()}")
     print(f"{len(robots)+1}. Volver al menu")
@@ -156,10 +156,10 @@ def luchar():
     global money
     time.sleep(1)
     if len(robots) == 0:
-        print("No tienes robots para luchar")
+        print("No tienes tostadoras para luchar")
         time.sleep(2)
         menu()
-    print("elige tu robot para luchar:")
+    print("elige tu tostadora para luchar:")
     for i in range(len(robots)):
         print(f"{i+1}. {robots[i].get_name()} - Batery: {robots[i].get_batery()} - Shield: {robots[i].get_shield()}")
     print(f"{len(robots)+1}. Volver al menu")
@@ -174,15 +174,15 @@ def luchar():
             ataque_enemigo = random.randint(10, 30)
             robot_enemigo.set_batery(robot_enemigo.get_batery() - ataque_jugador)
             robot_jugador.set_batery(robot_jugador.get_batery() - ataque_enemigo)
-            print(f"Tu robot ataca con {ataque_jugador} de daño!")
-            print(f"El robot enemigo ataca con {ataque_enemigo} de daño!")
+            print(f"Tu tostadora ataca con {ataque_jugador} de daño!")
+            print(f"La tostadora enemiga ataca con {ataque_enemigo} de daño!")
             time.sleep(1)
         if robot_jugador.get_batery() > 0:
             print("¡Ganaste la batalla!")
             print("Recibiste $25 por ganar la batalla!")
             money += 25
         else:
-            print("Perdiste la batalla...")
+            print("Perdiste la batalla my bro 😔...")
     else:
         print("Opcion no valida")
         time.sleep(1)
